@@ -129,6 +129,7 @@ func testConfig() *config.Config {
 		EnableOverdueSection: true,
 		EnableAssigneeGroup:  true,
 		MentionDiscordRoleID: "",
+		MentionEveryone:      false,
 	}
 }
 
@@ -255,5 +256,20 @@ func TestBuildMessageWithRoleMention(t *testing.T) {
 	msg := svc.buildMessage(items)
 	if !strings.Contains(msg, "<@&12345>") {
 		t.Error("message missing role mention")
+	}
+}
+
+func TestBuildMessageWithEveryoneMention(t *testing.T) {
+	cfg := testConfig()
+	cfg.MentionEveryone = true
+	svc := New(cfg)
+
+	items := []plane.WorkItem{
+		makeItem("1", "Task", "Todo", "Rizky"),
+	}
+	msg := svc.buildMessage(items)
+
+	if !strings.HasPrefix(msg, "@everyone\n") {
+		t.Error("message should start with @everyone mention")
 	}
 }

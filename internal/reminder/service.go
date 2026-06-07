@@ -57,6 +57,9 @@ func (s *Service) buildMessage(items []plane.WorkItem) string {
 	now := time.Now().In(loc)
 
 	var sb strings.Builder
+	if s.Config.MentionEveryone {
+		sb.WriteString("@everyone\n")
+	}
 	sb.WriteString(fmt.Sprintf("📋 **%s**\n", s.Config.ReminderTitle))
 	sb.WriteString(fmt.Sprintf("`%d open` • `%s %s`\n", len(items), now.Format("2006-01-02 15:04"), s.Config.Timezone))
 	sb.WriteString(fmt.Sprintf("Project: `%s`\n", s.Config.PlaneProjectID))

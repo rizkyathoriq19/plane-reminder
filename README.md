@@ -89,6 +89,7 @@ docker run --rm --env-file .env plane-discord-reminder
 | `REMINDER_TITLE` | `Plane Work Item Reminder` | Message title |
 | `MAX_ITEMS_PER_MESSAGE` | `30` | Max items per message |
 | `MENTION_DISCORD_ROLE_ID` | — | Discord role ID to mention |
+| `MENTION_EVERYONE` | `false` | Mention `@everyone` before reminder |
 | `ENABLE_OVERDUE_SECTION` | `true` | Show overdue section |
 | `ENABLE_ASSIGNEE_GROUPING` | `true` | Group items by assignee |
 

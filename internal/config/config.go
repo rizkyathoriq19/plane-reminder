@@ -19,6 +19,7 @@ type Config struct {
 	ReminderTitle        string
 	MaxItemsPerMessage   int
 	MentionDiscordRoleID string
+	MentionEveryone      bool
 	EnableOverdueSection bool
 	EnableAssigneeGroup  bool
 }
@@ -46,6 +47,7 @@ func Load() (*Config, error) {
 	c.MaxItemsPerMessage = maxItems
 
 	c.MentionDiscordRoleID = os.Getenv("MENTION_DISCORD_ROLE_ID")
+	c.MentionEveryone = getBoolEnv("MENTION_EVERYONE", false)
 
 	c.EnableOverdueSection = getBoolEnv("ENABLE_OVERDUE_SECTION", true)
 	c.EnableAssigneeGroup = getBoolEnv("ENABLE_ASSIGNEE_GROUPING", true)

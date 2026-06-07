@@ -133,6 +133,9 @@ func TestLoad(t *testing.T) {
 	if !cfg.EnableAssigneeGroup {
 		t.Error("EnableAssigneeGroup should be true by default")
 	}
+	if cfg.MentionEveryone {
+		t.Error("MentionEveryone should be false by default")
+	}
 }
 
 func TestLoadCustomValues(t *testing.T) {
@@ -147,6 +150,7 @@ func TestLoadCustomValues(t *testing.T) {
 	os.Setenv("REMINDER_TITLE", "Custom Title")
 	os.Setenv("MAX_ITEMS_PER_MESSAGE", "50")
 	os.Setenv("MENTION_DISCORD_ROLE_ID", "12345")
+	os.Setenv("MENTION_EVERYONE", "true")
 	os.Setenv("ENABLE_OVERDUE_SECTION", "false")
 	os.Setenv("ENABLE_ASSIGNEE_GROUPING", "false")
 	defer func() {
@@ -154,7 +158,7 @@ func TestLoadCustomValues(t *testing.T) {
 			"PLANE_API_KEY", "PLANE_WORKSPACE_SLUG", "PLANE_PROJECT_ID",
 			"DISCORD_WEBHOOK_URL", "PLANE_BASE_URL", "PLANE_APP_URL", "DONE_STATES",
 			"TIMEZONE", "REMINDER_TITLE", "MAX_ITEMS_PER_MESSAGE",
-			"MENTION_DISCORD_ROLE_ID", "ENABLE_OVERDUE_SECTION", "ENABLE_ASSIGNEE_GROUPING",
+			"MENTION_DISCORD_ROLE_ID", "MENTION_EVERYONE", "ENABLE_OVERDUE_SECTION", "ENABLE_ASSIGNEE_GROUPING",
 		} {
 			os.Unsetenv(k)
 		}
@@ -185,6 +189,9 @@ func TestLoadCustomValues(t *testing.T) {
 	}
 	if cfg.MentionDiscordRoleID != "12345" {
 		t.Errorf("MentionDiscordRoleID = %s", cfg.MentionDiscordRoleID)
+	}
+	if !cfg.MentionEveryone {
+		t.Error("MentionEveryone should be true")
 	}
 	if cfg.EnableOverdueSection {
 		t.Error("EnableOverdueSection should be false")
